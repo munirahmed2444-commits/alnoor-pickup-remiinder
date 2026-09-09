@@ -273,7 +273,7 @@
         /* --- Stats Row --- */
         .stats-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
             gap: 1.25rem;
             margin-bottom: 1.75rem;
         }
@@ -347,32 +347,9 @@
         }
 
         .form-textarea {
-            min-height: 140px;
+            min-height: 180px;
             resize: vertical;
             line-height: 1.6;
-        }
-
-        .date-quick-btns {
-            display: flex;
-            gap: 0.4rem;
-            margin-top: 0.5rem;
-            flex-wrap: wrap;
-        }
-
-        .btn-chip {
-            background-color: var(--bg-body);
-            border: 1px solid var(--border-color);
-            color: var(--text-muted);
-            padding: 0.25rem 0.6rem;
-            border-radius: var(--radius-sm);
-            font-size: 0.75rem;
-            cursor: pointer;
-            transition: var(--transition);
-        }
-
-        .btn-chip:hover {
-            border-color: var(--accent-gold);
-            color: var(--accent-gold);
         }
 
         /* --- Buttons --- */
@@ -445,20 +422,6 @@
         }
 
         /* --- Preview Message Box --- */
-        .preview-box {
-            background-color: #0d131f;
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-md);
-            padding: 1.25rem;
-            font-family: inherit;
-            white-space: pre-wrap;
-            font-size: 0.92rem;
-            line-height: 1.7;
-            color: #e2e8f0;
-            min-height: 220px;
-            position: relative;
-        }
-
         .info-pill-bar {
             display: flex;
             gap: 0.6rem;
@@ -476,24 +439,6 @@
             display: inline-flex;
             align-items: center;
             gap: 0.3rem;
-        }
-
-        .badge-pill.status-pending {
-            background-color: var(--accent-gold-light);
-            color: var(--accent-gold);
-            border-color: rgba(217, 119, 6, 0.3);
-        }
-
-        .badge-pill.status-paid {
-            background-color: var(--accent-green-light);
-            color: var(--accent-green);
-            border-color: rgba(16, 185, 129, 0.3);
-        }
-
-        .badge-pill.status-alteration {
-            background-color: var(--accent-blue-light);
-            color: var(--accent-blue);
-            border-color: rgba(59, 130, 246, 0.3);
         }
 
         /* --- History Table --- */
@@ -720,18 +665,10 @@
                     </div>
 
                     <div class="stat-card">
-                        <div class="stat-icon" style="background: var(--accent-red-light); color: var(--accent-red);">💳</div>
+                        <div class="stat-icon" style="background: var(--accent-blue-light); color: var(--accent-blue);">📜</div>
                         <div>
-                            <div class="stat-value" id="stat-pending">0</div>
-                            <div class="stat-label" data-i18n="stat_pending_payments">طلبات بانتظار الدفع</div>
-                        </div>
-                    </div>
-
-                    <div class="stat-card">
-                        <div class="stat-icon" style="background: var(--accent-blue-light); color: var(--accent-blue);">✂️</div>
-                        <div>
-                            <div class="stat-value" id="stat-alterations">0</div>
-                            <div class="stat-label" data-i18n="stat_alterations">ثياب تحت التعديل</div>
+                            <div class="stat-value" id="stat-total">0</div>
+                            <div class="stat-label" data-i18n="stat_total_history">إجمالي الرسائل المسجلة</div>
                         </div>
                     </div>
                 </div>
@@ -764,7 +701,7 @@
                         <div class="card-header">
                             <div class="card-title">
                                 <span>📋</span>
-                                <span data-i18n="form_heading">تفاصيل الطلب والعميل</span>
+                                <span data-i18n="form_heading">تفاصيل العميل</span>
                             </div>
                         </div>
 
@@ -782,50 +719,8 @@
                                 <span style="font-size: 0.75rem; color: var(--text-subtle); margin-top: 0.2rem; display: block;" data-i18n="hint_phone">سيتم التحويل تلقائياً للصيغة الدولية (+966)</span>
                             </div>
 
-                            <!-- 3. Number of Thobes -->
-                            <div class="form-group">
-                                <label class="form-label" data-i18n="lbl_num_thobes">عدد الثياب <span class="req">*</span></label>
-                                <input type="number" id="numThobes" class="form-control" value="1" min="1" required onchange="handleThobeCountChange()">
-                            </div>
-
-                            <!-- 4. Payment Status -->
-                            <div class="form-group">
-                                <label class="form-label" data-i18n="lbl_payment_status">حالة الدفع <span class="req">*</span></label>
-                                <select id="paymentStatus" class="form-select" required>
-                                    <option value="PAID" data-i18n="opt_paid">مدفوع بالكامل (Paid)</option>
-                                    <option value="PENDING" data-i18n="opt_pending">متبقي مبلغ للدفع (Payment Pending)</option>
-                                </select>
-                            </div>
-
-                            <!-- 5. Alteration Required -->
-                            <div class="form-group">
-                                <label class="form-label" data-i18n="lbl_alteration_req">هل يتطلب تعديل؟ <span class="req">*</span></label>
-                                <select id="alterationReq" class="form-select" onchange="toggleAlterationField()" required>
-                                    <option value="NO" data-i18n="opt_no">لا - الثياب جاهزة للاستلام (No)</option>
-                                    <option value="YES" data-i18n="opt_yes">نعم - يوجد تعديل (Yes)</option>
-                                </select>
-                            </div>
-
-                            <!-- 6. Number of Alterations (Conditional) -->
-                            <div class="form-group" id="alterationCountGroup" style="display: none;">
-                                <label class="form-label" data-i18n="lbl_num_alterations">عدد الثياب التي تحتاج تعديل <span class="req">*</span></label>
-                                <input type="number" id="numAlterations" class="form-control" value="1" min="1">
-                            </div>
-
-                            <!-- 7. Expected Pickup Date -->
-                            <div class="form-group">
-                                <label class="form-label" data-i18n="lbl_pickup_date">موعد الاستلام المتوقع <span class="req">*</span></label>
-                                <input type="date" id="pickupDate" class="form-control" required>
-                                <div class="date-quick-btns">
-                                    <button type="button" class="btn-chip" onclick="setQuickDate(0)" data-i18n="date_today">اليوم</button>
-                                    <button type="button" class="btn-chip" onclick="setQuickDate(1)" data-i18n="date_tomorrow">غداً</button>
-                                    <button type="button" class="btn-chip" onclick="setQuickDate(2)" data-i18n="date_in2days">بعد يومين</button>
-                                    <button type="button" class="btn-chip" onclick="setQuickDate(3)" data-i18n="date_in3days">بعد 3 أيام</button>
-                                </div>
-                            </div>
-
                             <!-- Submit Button -->
-                            <button type="submit" class="btn btn-primary">
+                            <button type="submit" class="btn btn-primary" style="margin-top: 1rem;">
                                 <span>⚡</span>
                                 <span data-i18n="btn_generate_msg">توليد رسالة الوتساب</span>
                             </button>
@@ -845,7 +740,6 @@
                         <div class="info-pill-bar" id="previewPillBar" style="display: none;">
                             <span class="badge-pill" id="pillName">👤 العميل</span>
                             <span class="badge-pill" id="pillPhone">📞 966...</span>
-                            <span class="badge-pill" id="pillStatus">💳 مدفوع</span>
                         </div>
 
                         <!-- Textarea Message Output -->
@@ -909,7 +803,7 @@
                                 <input type="tel" id="revCustPhone" class="form-control" placeholder="0551234567" required onblur="formatPhoneInput(this)">
                             </div>
 
-                            <button type="submit" class="btn btn-primary">
+                            <button type="submit" class="btn btn-primary" style="margin-top: 1rem;">
                                 <span>⭐</span>
                                 <span data-i18n="btn_gen_review">توليد رسالة التقييم</span>
                             </button>
@@ -929,7 +823,7 @@
                         </div>
 
                         <div id="revActions" style="display: none;">
-                            <a id="btnSendRevWhatsapp" href="#" target="_blank" class="btn btn-whatsapp">
+                            <a id="btnSendRevWhatsapp" href="#" target="_blank" class="btn btn-whatsapp" onclick="trackWhatsappClick()">
                                 <span>📱</span>
                                 <span data-i18n="btn_send_whatsapp">إرسال عبر وتساب</span>
                             </a>
@@ -962,25 +856,20 @@
                     </div>
 
                     <div class="table-responsive">
-                        <custom-table>
-                            <table class="custom-table">
-                                <thead>
-                                    <tr>
-                                        <th data-i18n="th_date">التاريخ/الوقت</th>
-                                        <th data-i18n="th_name">اسم العميل</th>
-                                        <th data-i18n="th_phone">رقم الهاتف</th>
-                                        <th data-i18n="th_type">نوع الرسالة</th>
-                                        <th data-i18n="th_thobes">عدد الثياب</th>
-                                        <th data-i18n="th_payment">الدفع</th>
-                                        <th data-i18n="th_pickup">تاريخ الاستلام</th>
-                                        <th data-i18n="th_action">إجراء</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="historyTableBody">
-                                    <!-- Dynamic rows -->
-                                </tbody>
-                            </table>
-                        </custom-table>
+                        <table class="custom-table">
+                            <thead>
+                                <tr>
+                                    <th data-i18n="th_date">التاريخ/الوقت</th>
+                                    <th data-i18n="th_name">اسم العميل</th>
+                                    <th data-i18n="th_phone">رقم الهاتف</th>
+                                    <th data-i18n="th_type">نوع الرسالة</th>
+                                    <th data-i18n="th_action">إجراء</th>
+                                </tr>
+                            </thead>
+                            <tbody id="historyTableBody">
+                                <!-- Dynamic rows -->
+                            </tbody>
+                        </table>
                     </div>
                 </div>
             </section>
@@ -1061,30 +950,16 @@
                 dash_desc: "ملخص سريع لنشاط إرسال الرسائل عبر الوتساب للعملاء اليوم",
                 stat_generated_today: "رسائل تم إنشاؤها اليوم",
                 stat_sent_wa: "مرسلة عبر وتساب",
-                stat_pending_payments: "طلبات بانتظار الدفع",
-                stat_alterations: "ثياب تحت التعديل",
+                stat_total_history: "إجمالي الرسائل المسجلة",
                 dash_banner_title: "جاهز لإرسال إشعار جديد للعميل؟",
                 dash_banner_desc: "أدخل تفاصيل العميل وسيقوم النظام بتجهيز الرسالة باسمك (سالم) تلقائياً.",
                 btn_create_new_msg: "➕ إنشاء رسالة جديدة",
                 gen_title: "إنشاء رسالة الوتساب",
                 gen_desc: "أدخل بيانات العميل لتوليد رسالة جاهزة للإرسال مباشرة",
-                form_heading: "تفاصيل الطلب والعميل",
+                form_heading: "تفاصيل العميل",
                 lbl_cust_name: "اسم العميل",
                 lbl_cust_phone: "رقم الهاتف السعودي",
                 hint_phone: "سيتم التحويل تلقائياً للصيغة الدولية (+966)",
-                lbl_num_thobes: "عدد الثياب",
-                lbl_payment_status: "حالة الدفع",
-                opt_paid: "مدفوع بالكامل (Paid)",
-                opt_pending: "متبقي مبلغ للدفع (Payment Pending)",
-                lbl_alteration_req: "هل يتطلب تعديل؟",
-                opt_no: "لا - الثياب جاهزة للاستلام (No)",
-                opt_yes: "نعم - يوجد تعديل (Yes)",
-                lbl_num_alterations: "عدد الثياب التي تحتاج تعديل",
-                lbl_pickup_date: "موعد الاستلام المتوقع",
-                date_today: "اليوم",
-                date_tomorrow: "غداً",
-                date_in2days: "بعد يومين",
-                date_in3days: "بعد 3 أيام",
                 btn_generate_msg: "توليد رسالة الوتساب",
                 preview_heading: "معاينة الرسالة والخطوات",
                 btn_send_whatsapp: "إرسال عبر وتساب",
@@ -1104,9 +979,6 @@
                 th_name: "اسم العميل",
                 th_phone: "رقم الهاتف",
                 th_type: "نوع الرسالة",
-                th_thobes: "عدد الثياب",
-                th_payment: "الدفع",
-                th_pickup: "تاريخ الاستلام",
                 th_action: "إجراء",
                 sett_title: "إعدادات المحل والمعلومات الثابتة",
                 sett_desc: "جميع بيانات المحل والموظف المسؤول مثبتة تلقائياً في النظام",
@@ -1126,30 +998,16 @@
                 dash_desc: "Quick daily summary of WhatsApp customer notifications",
                 stat_generated_today: "Messages Created Today",
                 stat_sent_wa: "Sent via WhatsApp",
-                stat_pending_payments: "Pending Payments",
-                stat_alterations: "Thobes in Alteration",
+                stat_total_history: "Total Saved Messages",
                 dash_banner_title: "Ready to notify a customer?",
                 dash_banner_desc: "Enter customer details and the system will pre-fill the message using Salim automatically.",
                 btn_create_new_msg: "➕ Create New Message",
                 gen_title: "Generate WhatsApp Message",
                 gen_desc: "Enter customer details to generate a ready-to-send Arabic WhatsApp message",
-                form_heading: "Customer & Order Details",
+                form_heading: "Customer Details",
                 lbl_cust_name: "Customer Name",
                 lbl_cust_phone: "Saudi Mobile Number",
                 hint_phone: "Auto-converts to international format (+966)",
-                lbl_num_thobes: "Number of Thobes",
-                lbl_payment_status: "Payment Status",
-                opt_paid: "Paid in full (Paid)",
-                opt_pending: "Payment Pending (Pending)",
-                lbl_alteration_req: "Alteration Required?",
-                opt_no: "No - Thobes Ready for Pickup",
-                opt_yes: "Yes - Requires Alteration",
-                lbl_num_alterations: "Thobes Requiring Alteration",
-                lbl_pickup_date: "Expected Pickup Date",
-                date_today: "Today",
-                date_tomorrow: "Tomorrow",
-                date_in2days: "In 2 Days",
-                date_in3days: "In 3 Days",
                 btn_generate_msg: "Generate WhatsApp Message",
                 preview_heading: "Message Preview & Actions",
                 btn_send_whatsapp: "Send on WhatsApp",
@@ -1169,9 +1027,6 @@
                 th_name: "Customer Name",
                 th_phone: "Phone Number",
                 th_type: "Message Type",
-                th_thobes: "Thobes",
-                th_payment: "Payment",
-                th_pickup: "Pickup Date",
                 th_action: "Action",
                 sett_title: "Shop Settings & Fixed Details",
                 sett_desc: "All shop information and active staff details are hardcoded permanently",
@@ -1193,11 +1048,8 @@
             lastDate: new Date().toISOString().split('T')[0]
         };
 
-        let currentActiveMessage = null;
-
         window.addEventListener('DOMContentLoaded', () => {
             loadStateFromStorage();
-            setQuickDate(0); // Set default date to today
             updateStatsUI();
             renderHistoryTable();
         });
@@ -1234,7 +1086,6 @@
 
         /* ==========================================================================
            SAUDI PHONE NUMBER PARSER & VALIDATOR
-           Converts e.g. "0551234567" or "551234567" to "966551234567"
            ========================================================================== */
         function sanitizeSaudiPhone(inputPhone) {
             if (!inputPhone) return "";
@@ -1261,74 +1112,32 @@
         }
 
         /* ==========================================================================
-           ARABIC DATE FORMATTER
-           ========================================================================== */
-        function formatArabicDate(dateStr) {
-            if (!dateStr) return "";
-            const d = new Date(dateStr);
-            const monthsAr = [
-                "يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو",
-                "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"
-            ];
-            const daysAr = [
-                "الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"
-            ];
-            return `${daysAr[d.getDay()]}، ${d.getDate()} ${monthsAr[d.getMonth()]} ${d.getFullYear()}`;
-        }
-
-        /* ==========================================================================
-           MESSAGE GENERATION LOGIC (MESSAGE 1 & GOOGLE REVIEW MESSAGE)
+           MESSAGE GENERATION LOGIC
            ========================================================================== */
         // MESSAGE 1: ORDER PICKUP NOTIFICATION (Includes Maps location, NO review request)
-        function generateCustomerMessage(params) {
-            const { custName, numThobes, paymentStatus, alterationReq, numAlterations, pickupDate } = params;
-            
+        function generateCustomerMessage(custName) {
             const nameFormatted = custName ? custName.trim() : "العزيز";
-            const formattedDate = formatArabicDate(pickupDate);
-
             let msgLines = [];
 
-            // 1. Greeting & Salim Staff Identification
+            // Greeting & Salim Staff Identification
             msgLines.push(`السلام عليكم يا ${nameFormatted} 🌹`);
-            
-            if (alterationReq === "NO") {
-                // NORMAL THOBE READY MESSAGE
-                msgLines.push(`معك ${CONFIG.STAFF_NAME_AR} من ${CONFIG.SHOP_NAME_AR}، ثيابك جاهزة 👍`);
-                msgLines.push(`حياك الله، تقدر تمر علينا وتستلمها.`);
-                if (parseInt(numThobes) > 1) {
-                    msgLines.push(`عدد الثياب: ${numThobes}`);
-                }
-            } else {
-                // ALTERATION REQUIRED MESSAGE
-                msgLines.push(`معك ${CONFIG.STAFF_NAME_AR} من ${CONFIG.SHOP_NAME_AR}.`);
-                const altCount = numAlterations || 1;
-                msgLines.push(`ثيابك تحتاج إلى تعديل بسيط، ويوجد ${altCount} من الثياب تحتاج إلى تعديل.`);
-            }
-
-            // 2. Payment Reminder (If Payment Pending)
-            if (paymentStatus === "PENDING") {
-                msgLines.push(``);
-                msgLines.push(`💳 ملاحظة لطيفة: المبلغ المتبقي يتم سداده عند الاستلام بإذن الله.`);
-            }
-
-            // 3. Expected Pickup Date
+            msgLines.push(`معك ${CONFIG.STAFF_NAME_AR} من ${CONFIG.SHOP_NAME_AR}، ثيابك جاهزة 👍`);
+            msgLines.push(`حياك الله، تقدر تمر علينا وتستلمها.`);
             msgLines.push(``);
-            msgLines.push(`📅 موعد الاستلام المتوقع: ${formattedDate}`);
 
-            // 4. Address & Google Maps Location (No Review Request)
-            msgLines.push(``);
+            // Address & Google Maps Location (No Review Request)
             msgLines.push(`📍 العنوان: ${CONFIG.ADDRESS_AR}`);
             msgLines.push(`📌 الموقع على Google Maps:`);
             msgLines.push(CONFIG.MAPS_URL);
-
-            // 5. Closing
             msgLines.push(``);
+
+            // Closing
             msgLines.push(`بانتظارك، حياك الله 🌹`);
 
             return msgLines.join("\n");
         }
 
-        // GOOGLE REVIEW MESSAGE: Uses reputation URL exclusively (No Google Maps location link)
+        // GOOGLE REVIEW MESSAGE: Uses reputation URL exclusively (No Google Maps link)
         function generateGoogleReviewMessage(custName) {
             const nameFormatted = custName ? custName.trim() : "العزيز";
             let msgLines = [];
@@ -1348,27 +1157,6 @@
         /* ==========================================================================
            UI EVENT HANDLERS
            ========================================================================== */
-        function toggleAlterationField() {
-            const altVal = document.getElementById('alterationReq').value;
-            const group = document.getElementById('alterationCountGroup');
-            group.style.display = (altVal === "YES") ? "block" : "none";
-        }
-
-        function handleThobeCountChange() {
-            const totalThobes = parseInt(document.getElementById('numThobes').value) || 1;
-            const altInput = document.getElementById('numAlterations');
-            if (parseInt(altInput.value) > totalThobes) {
-                altInput.value = totalThobes;
-            }
-            altInput.max = totalThobes;
-        }
-
-        function setQuickDate(daysFromNow) {
-            const target = new Date();
-            target.setDate(target.getDate() + daysFromNow);
-            document.getElementById('pickupDate').value = target.toISOString().split('T')[0];
-        }
-
         function handleGenerateSubmit(e) {
             e.preventDefault();
 
@@ -1381,16 +1169,8 @@
                 return;
             }
 
-            const numThobes = document.getElementById('numThobes').value;
-            const paymentStatus = document.getElementById('paymentStatus').value;
-            const alterationReq = document.getElementById('alterationReq').value;
-            const numAlterations = document.getElementById('numAlterations').value;
-            const pickupDate = document.getElementById('pickupDate').value;
-
             // Generate Content
-            const fullMessage = generateCustomerMessage({
-                custName, numThobes, paymentStatus, alterationReq, numAlterations, pickupDate
-            });
+            const fullMessage = generateCustomerMessage(custName);
 
             // Display in preview box
             const msgBox = document.getElementById('generatedMsgText');
@@ -1406,10 +1186,6 @@
             // Update Pills
             document.getElementById('pillName').innerText = `👤 ${custName}`;
             document.getElementById('pillPhone').innerText = `📞 +${cleanPhone}`;
-            
-            const statusPill = document.getElementById('pillStatus');
-            statusPill.innerText = paymentStatus === "PAID" ? "💳 مدفوع" : "⏳ متبقي دفع";
-            statusPill.className = `badge-pill ${paymentStatus === "PAID" ? "status-paid" : "status-pending"}`;
 
             document.getElementById('previewPillBar').style.display = 'flex';
             document.getElementById('previewActions').style.display = 'block';
@@ -1420,12 +1196,7 @@
                 timestamp: new Date().toLocaleString('ar-SA'),
                 custName,
                 phone: cleanPhone,
-                msgType: alterationReq === "YES" ? "تعديل (Alteration)" : "جاهز (Ready)",
-                numThobes,
-                paymentStatus,
-                alterationReq,
-                numAlterations: alterationReq === "YES" ? numAlterations : 0,
-                pickupDate,
+                msgType: "إشعار جاهزية (Ready Notification)",
                 messageText: fullMessage
             };
 
@@ -1456,20 +1227,37 @@
             document.getElementById('btnSendRevWhatsapp').href = `https://wa.me/${cleanPhone}?text=${encodedText}`;
 
             document.getElementById('revActions').style.display = 'block';
+
+            // Store Record in History
+            const record = {
+                id: Date.now(),
+                timestamp: new Date().toLocaleString('ar-SA'),
+                custName,
+                phone: cleanPhone,
+                msgType: "طلب تقييم (Review Request)",
+                messageText: msgText
+            };
+
+            appHistory.unshift(record);
+            statsState.todayCount++;
+            saveStateToStorage();
+            updateStatsUI();
+            renderHistoryTable();
+
             showToast("⭐ تم توليد رسالة طلب التقييم!");
         }
 
         function copyMessageText() {
             const txt = document.getElementById('generatedMsgText').value;
             navigator.clipboard.writeText(txt).then(() => {
-                showToast("📋 تم نسخ النص الحافظة!");
+                showToast("📋 تم نسخ النص للحافظة!");
             });
         }
 
         function copyReviewText() {
             const txt = document.getElementById('revMsgText').value;
             navigator.clipboard.writeText(txt).then(() => {
-                showToast("📋 تم نسخ النص الحافظة!");
+                showToast("📋 تم نسخ النص للحافظة!");
             });
         }
 
@@ -1500,8 +1288,6 @@
             document.getElementById('generatedMsgText').value = "";
             document.getElementById('previewPillBar').style.display = 'none';
             document.getElementById('previewActions').style.display = 'none';
-            toggleAlterationField();
-            setQuickDate(0);
         }
 
         function trackWhatsappClick() {
@@ -1513,12 +1299,7 @@
         function updateStatsUI() {
             document.getElementById('stat-today').innerText = statsState.todayCount;
             document.getElementById('stat-sent').innerText = statsState.sentCount;
-
-            const pendingTotal = appHistory.filter(r => r.paymentStatus === 'PENDING').length;
-            const altTotal = appHistory.filter(r => r.alterationReq === 'YES').length;
-
-            document.getElementById('stat-pending').innerText = pendingTotal;
-            document.getElementById('stat-alterations').innerText = altTotal;
+            document.getElementById('stat-total').innerText = appHistory.length;
         }
 
         /* ==========================================================================
@@ -1534,7 +1315,7 @@
             );
 
             if (filtered.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; color: var(--text-muted); padding: 2rem;">لا توجد رسائل مسجلة سابقة</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: var(--text-muted); padding: 2rem;">لا توجد رسائل مسجلة سابقة</td></tr>`;
                 return;
             }
 
@@ -1547,10 +1328,7 @@
                     <td style="font-size:0.78rem; color:var(--text-muted);">${item.timestamp}</td>
                     <td style="font-weight:700;">${item.custName}</td>
                     <td dir="ltr" style="text-align:inherit; font-family:'Inter';">+${item.phone}</td>
-                    <td><span class="badge-pill ${item.alterationReq === 'YES' ? 'status-alteration' : ''}">${item.msgType}</span></td>
-                    <td>${item.numThobes}</td>
-                    <td><span class="badge-pill ${item.paymentStatus === 'PAID' ? 'status-paid' : 'status-pending'}">${item.paymentStatus === 'PAID' ? 'مدفوع' : 'معلق'}</span></td>
-                    <td>${item.pickupDate}</td>
+                    <td><span class="badge-pill">${item.msgType}</span></td>
                     <td>
                         <a href="${waUrl}" target="_blank" onclick="trackWhatsappClick()" class="btn btn-whatsapp" style="padding: 0.35rem 0.65rem; font-size:0.78rem; width:auto;">
                             إرسال 📱
