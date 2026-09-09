@@ -1005,7 +1005,7 @@
                                 <span data-i18n="lbl_sett_staff_name">اسم الموظف المسؤول</span>
                                 <span class="badge-lock" data-i18n="badge_fixed">ثابت permanent</span>
                             </div>
-                            <div class="value" style="color: var(--accent-gold);">سليم (Salim)</div>
+                            <div class="value" style="color: var(--accent-gold);">سالم (Salim)</div>
                         </div>
 
                         <div class="fixed-info-item">
@@ -1039,7 +1039,7 @@
            ========================================================================== */
         const CONFIG = {
             SHOP_NAME_AR: "خياط المتميز نور",
-            STAFF_NAME_AR: "سليم", // PERMANENT HARDCODED STAFF NAME
+            STAFF_NAME_AR: "سالم", // PERMANENT HARDCODED STAFF NAME (SALIM)
             ADDRESS_AR: "حي الشفا، شارع المثنى بن حارثة، الرياض",
             MAPS_URL: "https://maps.app.goo.gl/5FCbSRijC49n2dqDA?g_st=ic",
             REVIEW_URL: "https://www.google.com/maps/place/%D8%AE%D9%8A%D8%A7%D8%B7+%D8%A7%D9%84%D9%85%D8%AA%D9%85%D9%8A%D8%B2+%D9%86%D9%88%D8%B1%E2%80%AD/@24.5654184,46.6991951,17z/data=!4m16!1m7!3m6!1s0x3e2f0f46fb7316d1:0x598b59c7ef6dd43a!2sshifa!8m2!3d24.5735011!4d46.6824808!16s%2Fg%2F11hdxcqkq4!3m7!1s0x3e2f0fb29b596797:0x38f2f0f0ba871097!8m2!3d24.5641288!4d46.6991816!9m1!1b1!16s%2Fg%2F11hdcmky6n!5m1!1e1?authuser=0&entry=ttu&g_ep=EgoyMDI2MDgyNi4wIKXMDSoASAFQAw%3D%3D"
@@ -1064,7 +1064,7 @@
                 stat_pending_payments: "طلبات بانتظار الدفع",
                 stat_alterations: "ثياب تحت التعديل",
                 dash_banner_title: "جاهز لإرسال إشعار جديد للعميل؟",
-                dash_banner_desc: "أدخل تفاصيل العميل وسيقوم النظام بتجهيز الرسالة باسمك (سليم) تلقائياً.",
+                dash_banner_desc: "أدخل تفاصيل العميل وسيقوم النظام بتجهيز الرسالة باسمك (سالم) تلقائياً.",
                 btn_create_new_msg: "➕ إنشاء رسالة جديدة",
                 gen_title: "إنشاء رسالة الوتساب",
                 gen_desc: "أدخل بيانات العميل لتوليد رسالة جاهزة للإرسال مباشرة",
@@ -1238,10 +1238,8 @@
            ========================================================================== */
         function sanitizeSaudiPhone(inputPhone) {
             if (!inputPhone) return "";
-            // Remove all non-digit characters
             let cleaned = inputPhone.toString().replace(/\D/g, '');
 
-            // Handle formats:
             if (cleaned.startsWith("00966")) {
                 cleaned = cleaned.substring(2);
             } else if (cleaned.startsWith("05") && cleaned.length === 10) {
@@ -1258,7 +1256,6 @@
         function formatPhoneInput(inputElem) {
             const sanitized = sanitizeSaudiPhone(inputElem.value);
             if (sanitized && sanitized.length === 12) {
-                // Format nicely for user input field
                 inputElem.value = "0" + sanitized.substring(3);
             }
         }
@@ -1280,7 +1277,7 @@
         }
 
         /* ==========================================================================
-           MESSAGE GENERATION LOGIC (HARDCODED SALIM & SAUDI ARABIC PHRASING)
+           MESSAGE GENERATION LOGIC (HARDCODED SALIM / سالم)
            ========================================================================== */
         function generateCustomerMessage(params) {
             const { custName, numThobes, paymentStatus, alterationReq, numAlterations, pickupDate } = params;
@@ -1295,14 +1292,14 @@
             
             if (alterationReq === "NO") {
                 // NORMAL THOBE READY MESSAGE
-                msgLines.push(`معك سليم من ${CONFIG.SHOP_NAME_AR}، ثيابك جاهزة 👍`);
+                msgLines.push(`معك ${CONFIG.STAFF_NAME_AR} من ${CONFIG.SHOP_NAME_AR}، ثيابك جاهزة 👍`);
                 msgLines.push(`حياك الله، تقدر تمر علينا وتستلمها.`);
                 if (parseInt(numThobes) > 1) {
                     msgLines.push(`عدد الثياب: ${numThobes}`);
                 }
             } else {
                 // ALTERATION REQUIRED MESSAGE
-                msgLines.push(`معك سليم من ${CONFIG.SHOP_NAME_AR}.`);
+                msgLines.push(`معك ${CONFIG.STAFF_NAME_AR} من ${CONFIG.SHOP_NAME_AR}.`);
                 const altCount = numAlterations || 1;
                 msgLines.push(`ثيابك تحتاج إلى تعديل بسيط، ويوجد ${altCount} من الثياب تحتاج إلى تعديل.`);
             }
@@ -1335,7 +1332,7 @@
             let msgLines = [];
 
             msgLines.push(`السلام عليكم يا ${nameFormatted} 🌹`);
-            msgLines.push(`معك سليم من ${CONFIG.SHOP_NAME_AR}.`);
+            msgLines.push(`معك ${CONFIG.STAFF_NAME_AR} من ${CONFIG.SHOP_NAME_AR}.`);
             msgLines.push(`نتمنى أن تكون قد سعدت بخدمتنا وثيابك نالت إعجابك ✨`);
             msgLines.push(``);
             msgLines.push(`يسعدنا جداً مشاركة رأيك وتقييمك لمتجرنا على خرائط قوقل عبر الرابط التالي:`);
@@ -1487,7 +1484,6 @@
                 msgBox.setAttribute('readonly', 'readonly');
                 editBtnText.innerText = currentLang === 'ar' ? "تعديل" : "Edit Text";
 
-                // Re-encode WhatsApp link with updated text
                 const currentPhone = document.getElementById('pillPhone').innerText.replace(/\D/g, '');
                 if (currentPhone) {
                     const encodedText = encodeURIComponent(msgBox.value);
@@ -1593,11 +1589,9 @@
             currentLang = (currentLang === 'ar') ? 'en' : 'ar';
             document.getElementById('langBtn').innerText = (currentLang === 'ar') ? 'EN' : 'العربية';
             
-            // Set Page Direction
             document.documentElement.dir = (currentLang === 'ar') ? 'rtl' : 'ltr';
             document.documentElement.lang = currentLang;
 
-            // Update Dictionary Elements
             document.querySelectorAll('[data-i18n]').forEach(elem => {
                 const key = elem.getAttribute('data-i18n');
                 if (I18N[currentLang][key]) {
