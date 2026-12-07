@@ -3,7 +3,6 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>خياط المتميز نور | Al Mutayyamiz Noor Tailor</title>
 
@@ -20,22 +19,20 @@
             --border-focus: #d97706;
             --accent-gold: #d97706;
             --accent-gold-hover: #b45309;
-            --accent-gold-light: rgba(217, 119, 6, 0.12);
+            --accent-gold-light: rgba(217,119,6,.12);
             --accent-green: #10b981;
-            --accent-green-hover: #059669;
-            --accent-green-light: rgba(16, 185, 129, 0.12);
+            --accent-green-light: rgba(16,185,129,.12);
             --accent-blue: #3b82f6;
-            --accent-blue-light: rgba(59, 130, 246, 0.12);
             --accent-red: #ef4444;
-            --accent-red-light: rgba(239, 68, 68, 0.12);
+            --accent-red-light: rgba(239,68,68,.12);
             --text-main: #f8fafc;
             --text-muted: #94a3b8;
             --text-subtle: #64748b;
             --radius-lg: 14px;
             --radius-md: 10px;
             --radius-sm: 6px;
-            --shadow-main: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
-            --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            --shadow-main: 0 10px 25px -5px rgba(0,0,0,.5);
+            --transition: all .2s cubic-bezier(.4,0,.2,1);
         }
 
         * {
@@ -45,8 +42,8 @@
         }
 
         body {
-            font-family: 'Cairo', 'Inter', sans-serif;
-            background-color: var(--bg-body);
+            font-family: 'Cairo','Inter',sans-serif;
+            background: var(--bg-body);
             color: var(--text-main);
             min-height: 100vh;
             display: flex;
@@ -55,17 +52,17 @@
         }
 
         .app-header {
-            background-color: var(--bg-card);
+            background: var(--bg-card);
             border-bottom: 1px solid var(--border-color);
             position: sticky;
             top: 0;
             z-index: 50;
-            padding: 0.75rem 1.5rem;
+            padding: .75rem 1.5rem;
         }
 
         .header-container {
             max-width: 1280px;
-            margin: 0 auto;
+            margin: auto;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -74,33 +71,31 @@
         .brand-box {
             display: flex;
             align-items: center;
-            gap: 0.85rem;
+            gap: .85rem;
         }
 
         .brand-icon {
             width: 42px;
             height: 42px;
-            background: linear-gradient(135deg, var(--accent-gold), #b45309);
+            background: linear-gradient(135deg,var(--accent-gold),#b45309);
             border-radius: var(--radius-md);
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 1.3rem;
-            color: #fff;
-            box-shadow: 0 4px 12px rgba(217, 119, 6, 0.3);
+            box-shadow: 0 4px 12px rgba(217,119,6,.3);
         }
 
         .brand-title {
             font-size: 1.15rem;
             font-weight: 700;
-            color: var(--text-main);
             line-height: 1.2;
         }
 
         .brand-subtitle {
-            font-size: 0.78rem;
+            font-size: .78rem;
             color: var(--text-muted);
-            font-family: 'Inter', sans-serif;
+            font-family: 'Inter',sans-serif;
         }
 
         .header-actions {
@@ -110,26 +105,26 @@
         }
 
         .staff-badge {
-            background-color: var(--accent-gold-light);
-            border: 1px solid rgba(217, 119, 6, 0.3);
+            background: var(--accent-gold-light);
+            border: 1px solid rgba(217,119,6,.3);
             color: var(--accent-gold);
-            padding: 0.35rem 0.85rem;
+            padding: .35rem .85rem;
             border-radius: 20px;
-            font-size: 0.82rem;
+            font-size: .82rem;
             font-weight: 600;
             display: flex;
             align-items: center;
-            gap: 0.4rem;
+            gap: .4rem;
         }
 
         .lang-toggle {
             background: var(--bg-body);
             border: 1px solid var(--border-color);
             color: var(--text-main);
-            padding: 0.35rem 0.75rem;
+            padding: .35rem .75rem;
             border-radius: var(--radius-sm);
             cursor: pointer;
-            font-size: 0.82rem;
+            font-size: .82rem;
             font-weight: 600;
             transition: var(--transition);
         }
@@ -142,30 +137,30 @@
         .app-layout {
             max-width: 1280px;
             width: 100%;
-            margin: 0 auto;
+            margin: auto;
             display: grid;
             grid-template-columns: 240px 1fr;
             min-height: calc(100vh - 65px);
         }
 
         .sidebar-nav {
-            background-color: var(--bg-card);
+            background: var(--bg-card);
             border-inline-end: 1px solid var(--border-color);
-            padding: 1.5rem 0.75rem;
+            padding: 1.5rem .75rem;
             display: flex;
             flex-direction: column;
-            gap: 0.5rem;
+            gap: .5rem;
         }
 
         .nav-item {
             display: flex;
             align-items: center;
-            gap: 0.75rem;
-            padding: 0.8rem 1rem;
+            gap: .75rem;
+            padding: .8rem 1rem;
             border-radius: var(--radius-md);
             color: var(--text-muted);
             text-decoration: none;
-            font-size: 0.92rem;
+            font-size: .92rem;
             font-weight: 600;
             cursor: pointer;
             transition: var(--transition);
@@ -173,17 +168,18 @@
             background: none;
             width: 100%;
             text-align: inherit;
+            font-family: inherit;
         }
 
         .nav-item:hover {
-            background-color: var(--bg-card-hover);
+            background: var(--bg-card-hover);
             color: var(--text-main);
         }
 
         .nav-item.active {
-            background-color: var(--accent-gold-light);
+            background: var(--accent-gold-light);
             color: var(--accent-gold);
-            border: 1px solid rgba(217, 119, 6, 0.25);
+            border: 1px solid rgba(217,119,6,.25);
         }
 
         .nav-icon {
@@ -194,12 +190,12 @@
 
         .content-area {
             padding: 1.75rem;
-            background-color: var(--bg-body);
+            background: var(--bg-body);
         }
 
         .page-section {
             display: none;
-            animation: fadeIn 0.25s ease-out forwards;
+            animation: fadeIn .25s ease-out forwards;
         }
 
         .page-section.active {
@@ -218,13 +214,12 @@
         .page-title {
             font-size: 1.5rem;
             font-weight: 700;
-            color: var(--text-main);
         }
 
         .page-desc {
-            font-size: 0.88rem;
+            font-size: .88rem;
             color: var(--text-muted);
-            margin-top: 0.2rem;
+            margin-top: .2rem;
         }
 
         .grid-2col {
@@ -234,7 +229,7 @@
         }
 
         .card {
-            background-color: var(--bg-card);
+            background: var(--bg-card);
             border: 1px solid var(--border-color);
             border-radius: var(--radius-lg);
             padding: 1.5rem;
@@ -246,28 +241,27 @@
             align-items: center;
             justify-content: space-between;
             margin-bottom: 1.25rem;
-            padding-bottom: 0.75rem;
+            padding-bottom: .75rem;
             border-bottom: 1px solid var(--border-color);
         }
 
         .card-title {
             font-size: 1.1rem;
             font-weight: 700;
-            color: var(--text-main);
             display: flex;
             align-items: center;
-            gap: 0.5rem;
+            gap: .5rem;
         }
 
         .stats-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
             gap: 1.25rem;
             margin-bottom: 1.75rem;
         }
 
         .stat-card {
-            background-color: var(--bg-card);
+            background: var(--bg-card);
             border: 1px solid var(--border-color);
             border-radius: var(--radius-lg);
             padding: 1.25rem;
@@ -293,9 +287,9 @@
         }
 
         .stat-label {
-            font-size: 0.8rem;
+            font-size: .8rem;
             color: var(--text-muted);
-            margin-top: 0.2rem;
+            margin-top: .2rem;
         }
 
         .form-group {
@@ -304,10 +298,9 @@
 
         .form-label {
             display: block;
-            font-size: 0.85rem;
+            font-size: .85rem;
             font-weight: 600;
-            margin-bottom: 0.4rem;
-            color: var(--text-main);
+            margin-bottom: .4rem;
         }
 
         .form-label .req {
@@ -315,37 +308,41 @@
             margin-inline-start: 2px;
         }
 
-        .form-control, .form-select, .form-textarea {
+        .form-control,
+        .form-select,
+        .form-textarea {
             width: 100%;
-            background-color: var(--bg-body);
+            background: var(--bg-body);
             border: 1px solid var(--border-color);
             border-radius: var(--radius-md);
-            padding: 0.75rem 1rem;
+            padding: .75rem 1rem;
             color: var(--text-main);
-            font-size: 0.95rem;
+            font-size: .95rem;
             font-family: inherit;
             outline: none;
             transition: var(--transition);
         }
 
-        .form-control:focus, .form-select:focus, .form-textarea:focus {
+        .form-control:focus,
+        .form-select:focus,
+        .form-textarea:focus {
             border-color: var(--border-focus);
-            box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.15);
+            box-shadow: 0 0 0 3px rgba(217,119,6,.15);
         }
 
         .form-textarea {
-            min-height: 180px;
+            min-height: 220px;
             resize: vertical;
-            line-height: 1.6;
+            line-height: 1.7;
         }
 
         .btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 0.5rem;
-            padding: 0.8rem 1.4rem;
-            font-size: 0.95rem;
+            gap: .5rem;
+            padding: .8rem 1.4rem;
+            font-size: .95rem;
             font-weight: 700;
             border-radius: var(--radius-md);
             cursor: pointer;
@@ -356,74 +353,70 @@
         }
 
         .btn-primary {
-            background: linear-gradient(135deg, var(--accent-gold), #b45309);
-            color: #ffffff;
-            box-shadow: 0 4px 14px rgba(217, 119, 6, 0.35);
+            background: linear-gradient(135deg,var(--accent-gold),#b45309);
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(217,119,6,.35);
             width: 100%;
         }
 
-        .btn-primary:hover {
-            opacity: 0.92;
+        .btn-primary:hover,
+        .btn-whatsapp:hover {
+            opacity: .92;
             transform: translateY(-1px);
         }
 
         .btn-whatsapp {
-            background: linear-gradient(135deg, #10b981, #059669);
-            color: #ffffff;
-            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+            background: linear-gradient(135deg,#10b981,#059669);
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(16,185,129,.35);
             width: 100%;
         }
 
-        .btn-whatsapp:hover {
-            opacity: 0.92;
-            transform: translateY(-1px);
-        }
-
         .btn-secondary {
-            background-color: var(--bg-body);
+            background: var(--bg-body);
             border: 1px solid var(--border-color);
             color: var(--text-main);
         }
 
         .btn-secondary:hover {
             border-color: var(--text-muted);
-            background-color: var(--bg-card-hover);
+            background: var(--bg-card-hover);
         }
 
         .btn-danger {
-            background-color: var(--accent-red-light);
-            border: 1px solid rgba(239, 68, 68, 0.3);
+            background: var(--accent-red-light);
+            border: 1px solid rgba(239,68,68,.3);
             color: var(--accent-red);
         }
 
         .btn-danger:hover {
-            background-color: var(--accent-red);
-            color: #ffffff;
+            background: var(--accent-red);
+            color: #fff;
         }
 
         .btn-group {
             display: flex;
-            gap: 0.75rem;
+            gap: .75rem;
             margin-top: 1rem;
         }
 
         .info-pill-bar {
             display: flex;
-            gap: 0.6rem;
+            gap: .6rem;
             flex-wrap: wrap;
             margin-bottom: 1rem;
         }
 
         .badge-pill {
-            background-color: var(--bg-body);
+            background: var(--bg-body);
             border: 1px solid var(--border-color);
             color: var(--text-muted);
-            font-size: 0.78rem;
-            padding: 0.25rem 0.65rem;
+            font-size: .78rem;
+            padding: .25rem .65rem;
             border-radius: 20px;
             display: inline-flex;
             align-items: center;
-            gap: 0.3rem;
+            gap: .3rem;
         }
 
         .table-responsive {
@@ -435,27 +428,27 @@
             width: 100%;
             border-collapse: collapse;
             text-align: inherit;
-            font-size: 0.88rem;
+            font-size: .88rem;
         }
 
         .custom-table th {
-            background-color: var(--bg-body);
+            background: var(--bg-body);
             color: var(--text-muted);
-            padding: 0.85rem 1rem;
+            padding: .85rem 1rem;
             font-weight: 600;
             border-bottom: 1px solid var(--border-color);
             white-space: nowrap;
         }
 
         .custom-table td {
-            padding: 0.85rem 1rem;
+            padding: .85rem 1rem;
             border-bottom: 1px solid var(--border-color);
             color: var(--text-main);
             vertical-align: middle;
         }
 
         .custom-table tbody tr:hover {
-            background-color: var(--bg-card-hover);
+            background: var(--bg-card-hover);
         }
 
         .table-filter-bar {
@@ -471,38 +464,35 @@
 
         .fixed-info-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
             gap: 1.25rem;
         }
 
         .fixed-info-item {
-            background-color: var(--bg-body);
+            background: var(--bg-body);
             border: 1px solid var(--border-color);
             border-radius: var(--radius-md);
             padding: 1rem;
         }
 
         .fixed-info-item .label {
-            font-size: 0.78rem;
+            font-size: .78rem;
             color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-bottom: 0.25rem;
+            margin-bottom: .25rem;
         }
 
         .fixed-info-item .value {
             font-size: 1rem;
             font-weight: 700;
-            color: var(--text-main);
         }
 
-        .fixed-info-item .badge-lock {
-            font-size: 0.72rem;
-            background-color: rgba(239, 68, 68, 0.15);
+        .badge-lock {
+            font-size: .72rem;
+            background: rgba(239,68,68,.15);
             color: var(--accent-red);
-            padding: 0.15rem 0.4rem;
+            padding: .15rem .4rem;
             border-radius: 4px;
-            margin-inline-start: 0.5rem;
+            margin-inline-start: .5rem;
             font-weight: 600;
         }
 
@@ -511,21 +501,21 @@
             bottom: 2rem;
             left: 50%;
             transform: translateX(-50%) translateY(100px);
-            background-color: var(--bg-card);
+            background: var(--bg-card);
             border: 1px solid var(--accent-gold);
             color: var(--text-main);
-            padding: 0.8rem 1.5rem;
+            padding: .8rem 1.5rem;
             border-radius: 30px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
-            font-size: 0.9rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,.6);
+            font-size: .9rem;
             font-weight: 600;
             z-index: 100;
-            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
+            transition: transform .3s ease, opacity .3s ease;
             opacity: 0;
             pointer-events: none;
             display: flex;
             align-items: center;
-            gap: 0.5rem;
+            gap: .5rem;
         }
 
         .toast.show {
@@ -541,7 +531,7 @@
             .sidebar-nav {
                 flex-direction: row;
                 overflow-x: auto;
-                padding: 0.75rem;
+                padding: .75rem;
                 border-inline-end: none;
                 border-bottom: 1px solid var(--border-color);
                 position: sticky;
@@ -551,8 +541,8 @@
 
             .nav-item {
                 white-space: nowrap;
-                padding: 0.6rem 0.85rem;
-                font-size: 0.85rem;
+                padding: .6rem .85rem;
+                font-size: .85rem;
             }
 
             .grid-2col {
@@ -560,7 +550,34 @@
             }
 
             .content-area {
-                padding: 1.25rem 0.85rem;
+                padding: 1.25rem .85rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .app-header {
+                padding: .65rem .75rem;
+            }
+
+            .brand-title {
+                font-size: .95rem;
+            }
+
+            .staff-badge {
+                font-size: .7rem;
+                padding: .3rem .5rem;
+            }
+
+            .header-actions {
+                gap: .5rem;
+            }
+
+            .card {
+                padding: 1rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
             }
         }
     </style>
@@ -598,12 +615,7 @@
 
         <button class="nav-item" onclick="switchPage('generate', this)">
             <span class="nav-icon">📝</span>
-            <span data-i18n="nav_generate">إنشاء رسالة</span>
-        </button>
-
-        <button class="nav-item" onclick="switchPage('review', this)">
-            <span class="nav-icon">⭐</span>
-            <span data-i18n="nav_review">تقييم قوقل</span>
+            <span data-i18n="nav_generate">تذكير استلام الثياب</span>
         </button>
 
         <button class="nav-item" onclick="switchPage('history', this)">
@@ -624,13 +636,13 @@
 
             <div class="page-header">
                 <h1 class="page-title" data-i18n="dash_title">اللوحة الرئيسية</h1>
-                <p class="page-desc" data-i18n="dash_desc">ملخص سريع لنشاط إرسال الرسائل عبر الوتساب للعملاء اليوم</p>
+                <p class="page-desc" data-i18n="dash_desc">ملخص سريع لنشاط إرسال الرسائل عبر الواتساب للعملاء اليوم</p>
             </div>
 
             <div class="stats-grid">
 
                 <div class="stat-card">
-                    <div class="stat-icon" style="background: var(--accent-gold-light); color: var(--accent-gold);">📩</div>
+                    <div class="stat-icon" style="background:var(--accent-gold-light);color:var(--accent-gold);">📩</div>
                     <div>
                         <div class="stat-value" id="stat-today">0</div>
                         <div class="stat-label" data-i18n="stat_generated_today">رسائل تم إنشاؤها اليوم</div>
@@ -638,15 +650,15 @@
                 </div>
 
                 <div class="stat-card">
-                    <div class="stat-icon" style="background: var(--accent-green-light); color: var(--accent-green);">💬</div>
+                    <div class="stat-icon" style="background:var(--accent-green-light);color:var(--accent-green);">💬</div>
                     <div>
                         <div class="stat-value" id="stat-sent">0</div>
-                        <div class="stat-label" data-i18n="stat_sent_wa">مرسلة عبر وتساب</div>
+                        <div class="stat-label" data-i18n="stat_sent_wa">مرسلة عبر واتساب</div>
                     </div>
                 </div>
 
                 <div class="stat-card">
-                    <div class="stat-icon" style="background: var(--accent-blue-light); color: var(--accent-blue);">📜</div>
+                    <div class="stat-icon" style="background:var(--accent-blue);color:#fff;">📜</div>
                     <div>
                         <div class="stat-value" id="stat-total">0</div>
                         <div class="stat-label" data-i18n="stat_total_history">إجمالي الرسائل المسجلة</div>
@@ -655,14 +667,18 @@
 
             </div>
 
-            <div class="card" style="background: linear-gradient(135deg, #1e293b, #151c2c); border-color: var(--accent-gold);">
-                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+            <div class="card" style="background:linear-gradient(135deg,#1e293b,#151c2c);border-color:var(--accent-gold);">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
                     <div>
-                        <h2 style="font-size: 1.2rem; font-weight: 700; color: var(--accent-gold);" data-i18n="dash_banner_title">جاهز لإرسال إشعار جديد للعميل؟</h2>
-                        <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 0.2rem;" data-i18n="dash_banner_desc">أدخل تفاصيل العميل وسيقوم النظام بتجهيز الرسالة باسمك (سالم) تلقائياً.</p>
+                        <h2 style="font-size:1.2rem;font-weight:700;color:var(--accent-gold);" data-i18n="dash_banner_title">
+                            جاهز لإرسال إشعار جديد للعميل؟
+                        </h2>
+                        <p style="font-size:.88rem;color:var(--text-muted);margin-top:.2rem;" data-i18n="dash_banner_desc">
+                            أدخل تفاصيل العميل وسيقوم النظام بتجهيز رسالة استلام الثياب وطلب التقييم تلقائياً.
+                        </p>
                     </div>
 
-                    <button class="btn btn-primary" onclick="switchTabByNav('generate')" style="width: auto;" data-i18n="btn_create_new_msg">
+                    <button class="btn btn-primary" onclick="switchTabByNav('generate')" style="width:auto;" data-i18n="btn_create_new_msg">
                         ➕ إنشاء رسالة جديدة
                     </button>
                 </div>
@@ -670,12 +686,14 @@
 
         </section>
 
-        <!-- GENERATE MESSAGE -->
+        <!-- COMBINED PICKUP + REVIEW MESSAGE -->
         <section id="page-generate" class="page-section">
 
             <div class="page-header">
-                <h1 class="page-title" data-i18n="gen_title">إنشاء رسالة الوتساب</h1>
-                <p class="page-desc" data-i18n="gen_desc">أدخل بيانات العميل لتوليد رسالة جاهزة للإرسال مباشرة</p>
+                <h1 class="page-title" data-i18n="gen_title">إنشاء رسالة تذكير الاستلام</h1>
+                <p class="page-desc" data-i18n="gen_desc">
+                    أنشئ رسالة تذكير باستلام الثياب مع طلب تقييم Google في رسالة واحدة
+                </p>
             </div>
 
             <div class="grid-2col">
@@ -691,19 +709,25 @@
                     <form id="msgForm" onsubmit="handleGenerateSubmit(event)">
 
                         <div class="form-group">
-                            <label class="form-label" data-i18n="lbl_cust_name">اسم العميل <span class="req">*</span></label>
+                            <label class="form-label" data-i18n="lbl_cust_name">
+                                اسم العميل <span class="req">*</span>
+                            </label>
                             <input type="text" id="custName" class="form-control" placeholder="أحمد" required>
                         </div>
 
                         <div class="form-group">
-                            <label class="form-label" data-i18n="lbl_cust_phone">رقم الهاتف السعودي <span class="req">*</span></label>
+                            <label class="form-label" data-i18n="lbl_cust_phone">
+                                رقم الهاتف السعودي <span class="req">*</span>
+                            </label>
                             <input type="tel" id="custPhone" class="form-control" placeholder="0551234567" required onblur="formatPhoneInput(this)">
-                            <span style="font-size: 0.75rem; color: var(--text-subtle); margin-top: 0.2rem; display: block;" data-i18n="hint_phone">سيتم التحويل تلقائياً للصيغة الدولية (+966)</span>
+                            <span style="font-size:.75rem;color:var(--text-subtle);margin-top:.2rem;display:block;" data-i18n="hint_phone">
+                                سيتم التحويل تلقائياً للصيغة الدولية (+966)
+                            </span>
                         </div>
 
-                        <button type="submit" class="btn btn-primary" style="margin-top: 1rem;">
+                        <button type="submit" class="btn btn-primary" style="margin-top:1rem;">
                             <span>⚡</span>
-                            <span data-i18n="btn_generate_msg">توليد رسالة الوتساب</span>
+                            <span data-i18n="btn_generate_msg">توليد رسالة الواتساب</span>
                         </button>
 
                     </form>
@@ -718,109 +742,38 @@
                         </div>
                     </div>
 
-                    <div class="info-pill-bar" id="previewPillBar" style="display: none;">
+                    <div class="info-pill-bar" id="previewPillBar" style="display:none;">
                         <span class="badge-pill" id="pillName">👤 العميل</span>
                         <span class="badge-pill" id="pillPhone">📞 966...</span>
                     </div>
 
                     <div class="form-group">
-                        <textarea id="generatedMsgText" class="form-textarea" placeholder="ستظهر الرسالة الموالدة هنا تلقائياً عند النقر على الزر..." readonly></textarea>
+                        <textarea id="generatedMsgText" class="form-textarea" placeholder="ستظهر الرسالة هنا بعد الضغط على زر التوليد..." readonly></textarea>
                     </div>
 
-                    <div id="previewActions" style="display: none;">
+                    <div id="previewActions" style="display:none;">
 
-                        <a id="btnSendWhatsapp" href="#" target="_blank" class="btn btn-whatsapp" onclick="trackWhatsappClick()">
+                        <a id="btnSendWhatsapp" href="#" target="_blank" rel="noopener" class="btn btn-whatsapp" onclick="trackWhatsappClick()">
                             <span>📱</span>
-                            <span data-i18n="btn_send_whatsapp">إرسال عبر وتساب</span>
+                            <span data-i18n="btn_send_whatsapp">إرسال عبر واتساب</span>
                         </a>
 
                         <div class="btn-group">
-                            <button type="button" class="btn btn-secondary" style="flex: 1;" onclick="copyMessageText()">
+                            <button type="button" class="btn btn-secondary" style="flex:1;" onclick="copyMessageText()">
                                 <span>📋</span>
                                 <span data-i18n="btn_copy">نسخ النص</span>
                             </button>
 
-                            <button type="button" class="btn btn-secondary" style="flex: 1;" onclick="toggleEditMessage()">
+                            <button type="button" class="btn btn-secondary" style="flex:1;" onclick="toggleEditMessage()">
                                 <span>✏️</span>
                                 <span id="txtEditBtn" data-i18n="btn_edit">تعديل</span>
                             </button>
                         </div>
 
-                        <button type="button" class="btn btn-secondary" style="width: 100%; margin-top: 0.75rem;" onclick="resetMsgForm()">
+                        <button type="button" class="btn btn-secondary" style="width:100%;margin-top:.75rem;" onclick="resetMsgForm()">
                             <span>🔄</span>
                             <span data-i18n="btn_reset">إنشاء رسالة جديدة</span>
                         </button>
-
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- GOOGLE REVIEW -->
-        <section id="page-review" class="page-section">
-
-            <div class="page-header">
-                <h1 class="page-title" data-i18n="rev_title">طلب تقييم قوقل (Google Review)</h1>
-                <p class="page-desc" data-i18n="rev_desc">إرسال دعوة لطيفة للعميل لمشاركة رأيه وتقييم محل خياط المتميز نور على خرائط قوقل</p>
-            </div>
-
-            <div class="grid-2col">
-
-                <div class="card">
-                    <div class="card-header">
-                        <div class="card-title">
-                            <span>⭐</span>
-                            <span data-i18n="rev_form_title">بيانات العميل للتقييم</span>
-                        </div>
-                    </div>
-
-                    <form id="reviewForm" onsubmit="handleReviewSubmit(event)">
-
-                        <div class="form-group">
-                            <label class="form-label" data-i18n="lbl_cust_name">اسم العميل <span class="req">*</span></label>
-                            <input type="text" id="revCustName" class="form-control" placeholder="أحمد" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label class="form-label" data-i18n="lbl_cust_phone">رقم الهاتف <span class="req">*</span></label>
-                            <input type="tel" id="revCustPhone" class="form-control" placeholder="0551234567" required onblur="formatPhoneInput(this)">
-                        </div>
-
-                        <button type="submit" class="btn btn-primary" style="margin-top: 1rem;">
-                            <span>⭐</span>
-                            <span data-i18n="btn_gen_review">توليد رسالة التقييم</span>
-                        </button>
-
-                    </form>
-                </div>
-
-                <div class="card">
-
-                    <div class="card-header">
-                        <div class="card-title">
-                            <span>💬</span>
-                            <span data-i18n="rev_preview_title">رسالة طلب التقييم</span>
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <textarea id="revMsgText" class="form-textarea" placeholder="ستظهر رسالة التقييم هنا..." readonly></textarea>
-                    </div>
-
-                    <div id="revActions" style="display: none;">
-
-                        <a id="btnSendRevWhatsapp" href="#" target="_blank" class="btn btn-whatsapp" onclick="trackWhatsappClick()">
-                            <span>📱</span>
-                            <span data-i18n="btn_send_whatsapp">إرسال عبر وتساب</span>
-                        </a>
-
-                        <div class="btn-group">
-                            <button type="button" class="btn btn-secondary" style="flex: 1;" onclick="copyReviewText()">
-                                <span>📋</span>
-                                <span data-i18n="btn_copy">نسخ النص</span>
-                            </button>
-                        </div>
 
                     </div>
                 </div>
@@ -833,7 +786,7 @@
 
             <div class="page-header">
                 <h1 class="page-title" data-i18n="hist_title">سجل الرسائل</h1>
-                <p class="page-desc" data-i18n="hist_desc">أرشيف لجميع الرسائل والإشعارات التي تم إنشاؤها سابقة</p>
+                <p class="page-desc" data-i18n="hist_desc">أرشيف لجميع الرسائل التي تم إنشاؤها سابقاً</p>
             </div>
 
             <div class="card">
@@ -841,7 +794,7 @@
                 <div class="table-filter-bar">
                     <input type="text" id="histSearch" class="form-control" placeholder="🔍 بحث باسم العميل أو رقم الهاتف..." oninput="renderHistoryTable()">
 
-                    <button class="btn btn-danger" style="margin-inline-start: auto;" onclick="clearHistoryRecords()" data-i18n="btn_clear_history">
+                    <button class="btn btn-danger" style="margin-inline-start:auto;" onclick="clearHistoryRecords()" data-i18n="btn_clear_history">
                         🗑️ مسح السجل
                     </button>
                 </div>
@@ -878,16 +831,16 @@
                 <div class="fixed-info-grid">
 
                     <div class="fixed-info-item">
-                        <div class="label" data-i18n="lbl_sett_shop_name">اسم المحل الرسمية</div>
+                        <div class="label" data-i18n="lbl_sett_shop_name">اسم المحل الرسمي</div>
                         <div class="value">خياط المتميز نور</div>
                     </div>
 
                     <div class="fixed-info-item">
                         <div class="label">
                             <span data-i18n="lbl_sett_staff_name">اسم الموظف المسؤول</span>
-                            <span class="badge-lock" data-i18n="badge_fixed">ثابت permanent</span>
+                            <span class="badge-lock" data-i18n="badge_fixed">ثابت</span>
                         </div>
-                        <div class="value" style="color: var(--accent-gold);">سالم (Salim)</div>
+                        <div class="value" style="color:var(--accent-gold);">سالم (Salim)</div>
                     </div>
 
                     <div class="fixed-info-item">
@@ -897,8 +850,10 @@
 
                     <div class="fixed-info-item">
                         <div class="label" data-i18n="lbl_sett_maps">رابط الموقع على خرائط Google</div>
-                        <div class="value" style="font-size: 0.85rem; word-break: break-all;">
-                            <a href="https://maps.app.goo.gl/5FCbSRijC49n2dqDA?g_st=ic" target="_blank" style="color: var(--accent-blue);">https://maps.app.goo.gl/5FCbSRijC49n2dqDA</a>
+                        <div class="value" style="font-size:.85rem;word-break:break-all;">
+                            <a href="https://maps.app.goo.gl/5FCbSRijC49n2dqDA?g_st=ic" target="_blank" rel="noopener" style="color:var(--accent-blue);">
+                                https://maps.app.goo.gl/5FCbSRijC49n2dqDA
+                            </a>
                         </div>
                     </div>
 
@@ -935,49 +890,41 @@ const I18N = {
 
     ar: {
         nav_dashboard: "اللوحة الرئيسية",
-        nav_generate: "إنشاء رسالة",
-        nav_review: "تقييم قوقل",
+        nav_generate: "تذكير استلام الثياب",
         nav_history: "سجل الرسائل",
         nav_settings: "الإعدادات",
 
         dash_title: "اللوحة الرئيسية",
-        dash_desc: "ملخص سريع لنشاط إرسال الرسائل عبر الوتساب للعملاء اليوم",
+        dash_desc: "ملخص سريع لنشاط إرسال الرسائل عبر الواتساب للعملاء اليوم",
 
         stat_generated_today: "رسائل تم إنشاؤها اليوم",
-        stat_sent_wa: "مرسلة عبر وتساب",
+        stat_sent_wa: "مرسلة عبر واتساب",
         stat_total_history: "إجمالي الرسائل المسجلة",
 
         dash_banner_title: "جاهز لإرسال إشعار جديد للعميل؟",
-        dash_banner_desc: "أدخل تفاصيل العميل وسيقوم النظام بتجهيز الرسالة باسمك (سالم) تلقائياً.",
+        dash_banner_desc: "أدخل تفاصيل العميل وسيقوم النظام بتجهيز رسالة استلام الثياب وطلب التقييم تلقائياً.",
 
         btn_create_new_msg: "➕ إنشاء رسالة جديدة",
 
-        gen_title: "إنشاء رسالة الوتساب",
-        gen_desc: "أدخل بيانات العميل لتوليد رسالة جاهزة للإرسال مباشرة",
+        gen_title: "إنشاء رسالة تذكير الاستلام",
+        gen_desc: "رسالة واحدة تجمع بين تذكير العميل باستلام ثيابه وطلب تقييم Google",
 
         form_heading: "تفاصيل العميل",
         lbl_cust_name: "اسم العميل",
         lbl_cust_phone: "رقم الهاتف السعودي",
         hint_phone: "سيتم التحويل تلقائياً للصيغة الدولية (+966)",
 
-        btn_generate_msg: "توليد رسالة الوتساب",
+        btn_generate_msg: "توليد رسالة الواتساب",
         preview_heading: "معاينة الرسالة والخطوات",
 
-        btn_send_whatsapp: "إرسال عبر وتساب",
+        btn_send_whatsapp: "إرسال عبر واتساب",
         btn_copy: "نسخ النص",
         btn_edit: "تعديل",
         btn_save: "حفظ التعديل",
         btn_reset: "إنشاء رسالة جديدة",
 
-        rev_title: "طلب تقييم قوقل (Google Review)",
-        rev_desc: "إرسال دعوة لطيفة للعميل لمشاركة رأيه وتقييم محل خياط المتميز نور على خرائط قوقل",
-
-        rev_form_title: "بيانات العميل للتقييم",
-        btn_gen_review: "توليد رسالة التقييم",
-        rev_preview_title: "رسالة طلب التقييم",
-
         hist_title: "سجل الرسائل",
-        hist_desc: "أرشيف لجميع الرسائل والإشعارات التي تم إنشاؤها سابقة",
+        hist_desc: "أرشيف لجميع الرسائل والإشعارات التي تم إنشاؤها سابقاً",
 
         btn_clear_history: "🗑️ مسح السجل",
         th_date: "التاريخ/الوقت",
@@ -989,17 +936,16 @@ const I18N = {
         sett_title: "إعدادات المحل والمعلومات الثابتة",
         sett_desc: "جميع بيانات المحل والموظف المسؤول مثبتة تلقائياً في النظام",
 
-        lbl_sett_shop_name: "اسم المحل الرسمية",
+        lbl_sett_shop_name: "اسم المحل الرسمي",
         lbl_sett_staff_name: "اسم الموظف المسؤول",
-        badge_fixed: "ثابت permanent",
+        badge_fixed: "ثابت",
         lbl_sett_address: "عنوان المحل",
         lbl_sett_maps: "رابط الموقع على خرائط Google"
     },
 
     en: {
         nav_dashboard: "Dashboard",
-        nav_generate: "Generate Message",
-        nav_review: "Google Review",
+        nav_generate: "Pickup Reminder",
         nav_history: "Message History",
         nav_settings: "Settings",
 
@@ -1011,12 +957,12 @@ const I18N = {
         stat_total_history: "Total Saved Messages",
 
         dash_banner_title: "Ready to notify a customer?",
-        dash_banner_desc: "Enter customer details and the system will pre-fill the message using Salim automatically.",
+        dash_banner_desc: "Enter customer details to prepare a pickup reminder and Google review request.",
 
         btn_create_new_msg: "➕ Create New Message",
 
-        gen_title: "Generate WhatsApp Message",
-        gen_desc: "Enter customer details to generate a ready-to-send Arabic WhatsApp message",
+        gen_title: "Generate Pickup Reminder",
+        gen_desc: "One message combining a clothing pickup reminder and a Google review request",
 
         form_heading: "Customer Details",
         lbl_cust_name: "Customer Name",
@@ -1032,13 +978,6 @@ const I18N = {
         btn_save: "Save Text",
         btn_reset: "Create New Message",
 
-        rev_title: "Google Review Request",
-        rev_desc: "Send a polite request inviting the customer to leave a review on Google Maps",
-
-        rev_form_title: "Customer Details for Review",
-        btn_gen_review: "Generate Review Message",
-        rev_preview_title: "Review Message Preview",
-
         hist_title: "Message History",
         hist_desc: "Archive of all customer notifications generated previously",
 
@@ -1050,11 +989,11 @@ const I18N = {
         th_action: "Action",
 
         sett_title: "Shop Settings & Fixed Details",
-        sett_desc: "All shop information and active staff details are hardcoded permanently",
+        sett_desc: "All shop information and active staff details are saved in the system",
 
         lbl_sett_shop_name: "Official Shop Name",
         lbl_sett_staff_name: "Assigned Staff Member",
-        badge_fixed: "Fixed permanent",
+        badge_fixed: "Fixed",
         lbl_sett_address: "Shop Address",
         lbl_sett_maps: "Google Maps Location Link"
     }
@@ -1079,21 +1018,18 @@ window.addEventListener('DOMContentLoaded', () => {
 
 
 function loadStateFromStorage() {
-
     try {
-
         const storedHist = localStorage.getItem('noor_tailor_history');
 
         if (storedHist) {
-            appHistory = JSON.parse(storedHist);
+            const parsedHistory = JSON.parse(storedHist);
+            appHistory = Array.isArray(parsedHistory) ? parsedHistory : [];
         }
 
         const storedStats = localStorage.getItem('noor_tailor_stats');
 
         if (storedStats) {
-
             const parsed = JSON.parse(storedStats);
-
             const todayStr = new Date().toISOString().split('T')[0];
 
             if (parsed.lastDate === todayStr) {
@@ -1103,7 +1039,6 @@ function loadStateFromStorage() {
                 statsState.lastDate = todayStr;
             }
         }
-
     } catch (e) {
         console.error("LocalStorage error:", e);
     }
@@ -1111,13 +1046,9 @@ function loadStateFromStorage() {
 
 
 function saveStateToStorage() {
-
     try {
-
         localStorage.setItem('noor_tailor_history', JSON.stringify(appHistory));
-
         localStorage.setItem('noor_tailor_stats', JSON.stringify(statsState));
-
     } catch (e) {
         console.error("LocalStorage save error:", e);
     }
@@ -1127,7 +1058,6 @@ function saveStateToStorage() {
 /* SAUDI PHONE VALIDATION */
 
 function sanitizeSaudiPhone(inputPhone) {
-
     if (!inputPhone) return "";
 
     let cleaned = inputPhone.toString().replace(/\D/g, '');
@@ -1138,8 +1068,6 @@ function sanitizeSaudiPhone(inputPhone) {
         cleaned = "966" + cleaned.substring(1);
     } else if (cleaned.startsWith("5") && cleaned.length === 9) {
         cleaned = "966" + cleaned;
-    } else if (cleaned.startsWith("966") && cleaned.length === 12) {
-        // Already correctly formatted
     }
 
     return cleaned;
@@ -1147,21 +1075,15 @@ function sanitizeSaudiPhone(inputPhone) {
 
 
 function formatPhoneInput(inputElem) {
-
     const sanitized = sanitizeSaudiPhone(inputElem.value);
 
-    if (sanitized && sanitized.length === 12) {
+    if (sanitized && sanitized.length === 12 && sanitized.startsWith("9665")) {
         inputElem.value = "0" + sanitized.substring(3);
     }
 }
 
 
-/* MESSAGE GENERATION */
-
-/*
-   UPDATED PICKUP MESSAGE:
-   Address and Google Maps link have been removed.
-*/
+/* COMBINED PICKUP + GOOGLE REVIEW MESSAGE */
 
 function generateCustomerMessage(custName) {
 
@@ -1173,28 +1095,12 @@ function generateCustomerMessage(custName) {
     msgLines.push(`معك ${CONFIG.STAFF_NAME_AR} من ${CONFIG.SHOP_NAME_AR}، ثيابك جاهزة 👍`);
     msgLines.push(`حياك الله، تقدر تمر علينا وتستلمها.`);
     msgLines.push(``);
-    msgLines.push(`بانتظارك، حياك الله 🌹`);
-
-    return msgLines.join("\n");
-}
-
-
-/* GOOGLE REVIEW MESSAGE - UNCHANGED */
-
-function generateGoogleReviewMessage(custName) {
-
-    const nameFormatted = custName ? custName.trim() : "العزيز";
-
-    let msgLines = [];
-
-    msgLines.push(`السلام عليكم يا ${nameFormatted} 🌹`);
-    msgLines.push(`معك ${CONFIG.STAFF_NAME_AR} من ${CONFIG.SHOP_NAME_AR}.`);
     msgLines.push(`نتمنى أن تكون قد سعدت بخدمتنا وثيابك نالت إعجابك ✨`);
     msgLines.push(``);
     msgLines.push(`يسعدنا جداً مشاركة رأيك وتقييمك لمتجرنا عبر الرابط التالي:`);
     msgLines.push(CONFIG.REVIEW_URL);
     msgLines.push(``);
-    msgLines.push(`شاكرين لك مقدماً، وحياك الله دائماً 🌹`);
+    msgLines.push(`شاكرين لك مقدماً، وبانتظارك، حياك الله دائماً 🌹`);
 
     return msgLines.join("\n");
 }
@@ -1203,15 +1109,18 @@ function generateGoogleReviewMessage(custName) {
 /* UI EVENT HANDLERS */
 
 function handleGenerateSubmit(e) {
-
     e.preventDefault();
 
-    const custName = document.getElementById('custName').value;
+    const custName = document.getElementById('custName').value.trim();
     const rawPhone = document.getElementById('custPhone').value;
-
     const cleanPhone = sanitizeSaudiPhone(rawPhone);
 
-    if (!cleanPhone || cleanPhone.length !== 12) {
+    if (!custName) {
+        showToast("⚠️ يرجى إدخال اسم العميل");
+        return;
+    }
+
+    if (!cleanPhone || cleanPhone.length !== 12 || !cleanPhone.startsWith("9665")) {
         showToast("⚠️ يرجى إدخال رقم هاتف سعودي صحيح (مثال: 0551234567)");
         return;
     }
@@ -1219,12 +1128,10 @@ function handleGenerateSubmit(e) {
     const fullMessage = generateCustomerMessage(custName);
 
     const msgBox = document.getElementById('generatedMsgText');
-
     msgBox.value = fullMessage;
-    msgBox.removeAttribute('readonly');
+    msgBox.setAttribute('readonly', 'readonly');
 
     const encodedText = encodeURIComponent(fullMessage);
-
     const waUrl = `https://wa.me/${cleanPhone}?text=${encodedText}`;
 
     document.getElementById('btnSendWhatsapp').href = waUrl;
@@ -1235,17 +1142,21 @@ function handleGenerateSubmit(e) {
     document.getElementById('previewPillBar').style.display = 'flex';
     document.getElementById('previewActions').style.display = 'block';
 
+    document.getElementById('txtEditBtn').innerText =
+        currentLang === 'ar' ? "تعديل" : "Edit Text";
+
     const record = {
         id: Date.now(),
-        timestamp: new Date().toLocaleString('ar-SA'),
+        timestamp: new Date().toLocaleString(currentLang === 'ar' ? 'ar-SA' : 'en-US'),
         custName,
         phone: cleanPhone,
-        msgType: "إشعار جاهزية (Ready Notification)",
+        msgType: currentLang === 'ar'
+            ? "تذكير استلام + طلب تقييم"
+            : "Pickup + Review Request",
         messageText: fullMessage
     };
 
     appHistory.unshift(record);
-
     statsState.todayCount++;
 
     saveStateToStorage();
@@ -1256,82 +1167,30 @@ function handleGenerateSubmit(e) {
 }
 
 
-function handleReviewSubmit(e) {
+/* COPY MESSAGE */
 
-    e.preventDefault();
+function copyMessageText() {
+    const txt = document.getElementById('generatedMsgText').value;
 
-    const custName = document.getElementById('revCustName').value;
-    const rawPhone = document.getElementById('revCustPhone').value;
-
-    const cleanPhone = sanitizeSaudiPhone(rawPhone);
-
-    if (!cleanPhone || cleanPhone.length !== 12) {
-        showToast("⚠️ يرجى إدخال رقم هاتف سعودي صحيح");
+    if (!txt) {
+        showToast("⚠️ لا توجد رسالة لنسخها");
         return;
     }
 
-    const msgText = generateGoogleReviewMessage(custName);
-
-    document.getElementById('revMsgText').value = msgText;
-
-    const encodedText = encodeURIComponent(msgText);
-
-    document.getElementById('btnSendRevWhatsapp').href =
-        `https://wa.me/${cleanPhone}?text=${encodedText}`;
-
-    document.getElementById('revActions').style.display = 'block';
-
-    const record = {
-        id: Date.now(),
-        timestamp: new Date().toLocaleString('ar-SA'),
-        custName,
-        phone: cleanPhone,
-        msgType: "طلب تقييم (Review Request)",
-        messageText: msgText
-    };
-
-    appHistory.unshift(record);
-
-    statsState.todayCount++;
-
-    saveStateToStorage();
-    updateStatsUI();
-    renderHistoryTable();
-
-    showToast("⭐ تم توليد رسالة طلب التقييم!");
+    navigator.clipboard.writeText(txt)
+        .then(() => showToast("📋 تم نسخ النص للحافظة!"))
+        .catch(() => showToast("⚠️ تعذر النسخ، يرجى نسخ النص يدوياً"));
 }
 
 
-function copyMessageText() {
-
-    const txt = document.getElementById('generatedMsgText').value;
-
-    navigator.clipboard.writeText(txt).then(() => {
-        showToast("📋 تم نسخ النص للحافظة!");
-    });
-}
-
-
-function copyReviewText() {
-
-    const txt = document.getElementById('revMsgText').value;
-
-    navigator.clipboard.writeText(txt).then(() => {
-        showToast("📋 تم نسخ النص للحافظة!");
-    });
-}
-
+/* EDIT MESSAGE */
 
 function toggleEditMessage() {
-
     const msgBox = document.getElementById('generatedMsgText');
-
     const editBtnText = document.getElementById('txtEditBtn');
 
     if (msgBox.hasAttribute('readonly')) {
-
         msgBox.removeAttribute('readonly');
-
         msgBox.focus();
 
         editBtnText.innerText =
@@ -1340,7 +1199,6 @@ function toggleEditMessage() {
         showToast("✏️ يمكنك الآن تعديل النص مباشرة");
 
     } else {
-
         msgBox.setAttribute('readonly', 'readonly');
 
         editBtnText.innerText =
@@ -1350,46 +1208,48 @@ function toggleEditMessage() {
             document.getElementById('pillPhone').innerText.replace(/\D/g, '');
 
         if (currentPhone) {
-
             const encodedText = encodeURIComponent(msgBox.value);
 
             document.getElementById('btnSendWhatsapp').href =
                 `https://wa.me/${currentPhone}?text=${encodedText}`;
         }
 
-        showToast("💾 تم حفظ التعديلات وتحديث رابط الوتساب!");
+        showToast("💾 تم حفظ التعديلات وتحديث رابط الواتساب!");
     }
 }
 
 
-function resetMsgForm() {
+/* RESET FORM */
 
+function resetMsgForm() {
     document.getElementById('msgForm').reset();
 
-    document.getElementById('generatedMsgText').value = "";
+    const msgBox = document.getElementById('generatedMsgText');
+    msgBox.value = "";
+    msgBox.setAttribute('readonly', 'readonly');
 
     document.getElementById('previewPillBar').style.display = 'none';
-
     document.getElementById('previewActions').style.display = 'none';
+
+    document.getElementById('txtEditBtn').innerText =
+        currentLang === 'ar' ? "تعديل" : "Edit Text";
 }
 
 
+/* WHATSAPP TRACKING */
+
 function trackWhatsappClick() {
-
     statsState.sentCount++;
-
     saveStateToStorage();
-
     updateStatsUI();
 }
 
 
+/* DASHBOARD STATS */
+
 function updateStatsUI() {
-
     document.getElementById('stat-today').innerText = statsState.todayCount;
-
     document.getElementById('stat-sent').innerText = statsState.sentCount;
-
     document.getElementById('stat-total').innerText = appHistory.length;
 }
 
@@ -1397,69 +1257,100 @@ function updateStatsUI() {
 /* HISTORY TABLE */
 
 function renderHistoryTable() {
-
     const tbody = document.getElementById('historyTableBody');
-
-    const query = document.getElementById('histSearch').value.toLowerCase();
+    const searchInput = document.getElementById('histSearch');
+    const query = searchInput ? searchInput.value.toLowerCase().trim() : "";
 
     tbody.innerHTML = "";
 
     const filtered = appHistory.filter(item =>
-        item.custName.toLowerCase().includes(query) ||
-        item.phone.includes(query)
+        String(item.custName || "").toLowerCase().includes(query) ||
+        String(item.phone || "").includes(query)
     );
 
     if (filtered.length === 0) {
+        const tr = document.createElement('tr');
+        const td = document.createElement('td');
 
-        tbody.innerHTML = `
-            <tr>
-                <td colspan="5" style="text-align: center; color: var(--text-muted); padding: 2rem;">
-                    لا توجد رسائل مسجلة سابقة
-                </td>
-            </tr>
-        `;
+        td.colSpan = 5;
+        td.style.textAlign = 'center';
+        td.style.color = 'var(--text-muted)';
+        td.style.padding = '2rem';
+        td.innerText = currentLang === 'ar'
+            ? "لا توجد رسائل مسجلة سابقة"
+            : "No previous messages found";
 
+        tr.appendChild(td);
+        tbody.appendChild(tr);
         return;
     }
 
     filtered.forEach(item => {
-
         const tr = document.createElement('tr');
 
-        const encodedMsg = encodeURIComponent(item.messageText);
+        const dateTd = document.createElement('td');
+        dateTd.style.fontSize = '.78rem';
+        dateTd.style.color = 'var(--text-muted)';
+        dateTd.innerText = item.timestamp || "";
 
-        const waUrl = `https://wa.me/${item.phone}?text=${encodedMsg}`;
+        const nameTd = document.createElement('td');
+        nameTd.style.fontWeight = '700';
+        nameTd.innerText = item.custName || "";
 
-        tr.innerHTML = `
-            <td style="font-size:0.78rem; color:var(--text-muted);">${item.timestamp}</td>
-            <td style="font-weight:700;">${item.custName}</td>
-            <td dir="ltr" style="text-align:inherit; font-family:'Inter';">+${item.phone}</td>
-            <td><span class="badge-pill">${item.msgType}</span></td>
-            <td>
-                <a href="${waUrl}" target="_blank" onclick="trackWhatsappClick()" class="btn btn-whatsapp" style="padding: 0.35rem 0.65rem; font-size:0.78rem; width:auto;">
-                    إرسال 📱
-                </a>
-            </td>
-        `;
+        const phoneTd = document.createElement('td');
+        phoneTd.dir = 'ltr';
+        phoneTd.style.fontFamily = 'Inter';
+        phoneTd.innerText = "+" + (item.phone || "");
 
+        const typeTd = document.createElement('td');
+        const badge = document.createElement('span');
+        badge.className = 'badge-pill';
+        badge.innerText = item.msgType || "Pickup + Review";
+        typeTd.appendChild(badge);
+
+        const actionTd = document.createElement('td');
+        const sendLink = document.createElement('a');
+
+        const encodedMsg = encodeURIComponent(item.messageText || "");
+        sendLink.href = `https://wa.me/${item.phone}?text=${encodedMsg}`;
+        sendLink.target = "_blank";
+        sendLink.rel = "noopener";
+        sendLink.className = "btn btn-whatsapp";
+        sendLink.style.padding = ".35rem .65rem";
+        sendLink.style.fontSize = ".78rem";
+        sendLink.style.width = "auto";
+        sendLink.innerText = currentLang === 'ar' ? "إرسال 📱" : "Send 📱";
+        sendLink.onclick = trackWhatsappClick;
+
+        actionTd.appendChild(sendLink);
+
+        tr.append(dateTd, nameTd, phoneTd, typeTd, actionTd);
         tbody.appendChild(tr);
     });
 }
 
 
+/* CLEAR HISTORY */
+
 function clearHistoryRecords() {
+    const confirmation = confirm(
+        currentLang === 'ar'
+            ? "هل أنت متأكد من مسح سجل الرسائل كاملاً؟"
+            : "Are you sure you want to clear the entire message history?"
+    );
 
-    if (confirm("هل أنت أصلح من مسح سجل الرسائل كاملاً؟")) {
-
+    if (confirmation) {
         appHistory = [];
 
         saveStateToStorage();
-
         updateStatsUI();
-
         renderHistoryTable();
 
-        showToast("🗑️ تم مسح السجل بنجاح");
+        showToast(
+            currentLang === 'ar'
+                ? "🗑️ تم مسح السجل بنجاح"
+                : "🗑️ History cleared successfully"
+        );
     }
 }
 
@@ -1467,7 +1358,6 @@ function clearHistoryRecords() {
 /* NAVIGATION */
 
 function switchPage(pageId, navBtnElem) {
-
     document.querySelectorAll('.page-section').forEach(sec =>
         sec.classList.remove('active')
     );
@@ -1485,7 +1375,6 @@ function switchPage(pageId, navBtnElem) {
 
 
 function switchTabByNav(pageId) {
-
     const btn = document.querySelector(
         `.nav-item[onclick*="${pageId}"]`
     );
@@ -1497,25 +1386,36 @@ function switchTabByNav(pageId) {
 /* LANGUAGE SWITCHER */
 
 function toggleLanguage() {
-
-    currentLang = (currentLang === 'ar') ? 'en' : 'ar';
+    currentLang = currentLang === 'ar' ? 'en' : 'ar';
 
     document.getElementById('langBtn').innerText =
-        (currentLang === 'ar') ? 'EN' : 'العربية';
+        currentLang === 'ar' ? 'EN' : 'العربية';
 
     document.documentElement.dir =
-        (currentLang === 'ar') ? 'rtl' : 'ltr';
+        currentLang === 'ar' ? 'rtl' : 'ltr';
 
     document.documentElement.lang = currentLang;
 
     document.querySelectorAll('[data-i18n]').forEach(elem => {
-
         const key = elem.getAttribute('data-i18n');
 
         if (I18N[currentLang][key]) {
             elem.innerText = I18N[currentLang][key];
         }
     });
+
+    const nameInput = document.getElementById('custName');
+    const phoneInput = document.getElementById('custPhone');
+
+    nameInput.placeholder = currentLang === 'ar' ? "أحمد" : "Ahmed";
+    phoneInput.placeholder = "0551234567";
+
+    document.getElementById('histSearch').placeholder =
+        currentLang === 'ar'
+            ? "🔍 بحث باسم العميل أو رقم الهاتف..."
+            : "🔍 Search by customer name or phone...";
+
+    renderHistoryTable();
 
     showToast(
         currentLang === 'ar'
@@ -1528,7 +1428,6 @@ function toggleLanguage() {
 /* TOAST NOTIFICATION */
 
 function showToast(msg) {
-
     const toast = document.getElementById('toast');
 
     document.getElementById('toastMsg').innerText = msg;
